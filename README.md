@@ -22,14 +22,6 @@ A classic **Simon Says Memory Game** where players must remember and repeat an i
 
 ---
 
-# 📸 Preview
-
-> Add your project screenshot here.
-
-![Simon Game](preview.png)
-
----
-
 # 🚀 Features
 
 - 🎮 Interactive Gameplay
