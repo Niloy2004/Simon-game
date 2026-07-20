@@ -1,0 +1,135 @@
+* {
+    box-sizing: border-box;
+}
+
+/* NOTE: app.js hardcodes body background to "white" after every game over
+   and never reverts it, so a dark theme would end up permanently white
+   after the very first round. Keeping a light theme here means that reset
+   blends in naturally instead of looking broken. */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 1rem;
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    background-color: #f4f5fb;
+    color: #2b2d42;
+    transition: background-color 0.15s ease;
+}
+
+h1 {
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.3rem;
+    color: #2b2d42;
+}
+
+h2 {
+    font-weight: 400;
+    font-size: 1.1rem;
+    color: #6b6d85;
+    margin-top: 0;
+    margin-bottom: 2rem;
+    min-height: 1.5em;
+}
+
+.btn-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.3rem;
+}
+
+.line-one,
+.line-two {
+    display: flex;
+    justify-content: center;
+    gap: 1.3rem;
+}
+
+.btn {
+    height: 150px;
+    width: 150px;
+    border-radius: 20%;
+    border: 6px solid rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35), inset 0 -6px 10px rgba(0, 0, 0, 0.25);
+    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+}
+
+.btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+.red {
+    background-color: #d95980;
+}
+
+.green {
+    background-color: #63aac0;
+}
+
+.yellow {
+    background-color: #f99b45;
+}
+
+.purple {
+    background-color: #819ff9;
+}
+
+/* game's own flash while showing the sequence */
+.flash {
+    filter: brightness(1.7);
+    box-shadow: 0 0 25px 8px rgba(255, 255, 255, 0.6);
+    transform: scale(1.03);
+}
+
+/* flash on user's own click */
+.userflash {
+    filter: brightness(0.7);
+    transform: scale(0.94);
+}
+
+/* smaller screens / phones */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    h2 {
+        font-size: 0.95rem;
+        padding: 0 0.5rem;
+    }
+
+    .btn {
+        height: 100px;
+        width: 100px;
+        border-width: 4px;
+    }
+
+    .line-one,
+    .line-two {
+        gap: 0.9rem;
+    }
+
+    .btn-container {
+        gap: 0.9rem;
+    }
+}
+
+/* mid-size / tablets */
+@media (min-width: 481px) and (max-width: 768px) {
+    .btn {
+        height: 130px;
+        width: 130px;
+    }
+}
